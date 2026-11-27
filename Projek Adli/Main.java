@@ -37,20 +37,12 @@ public class Main {
         return hari * harga;
     }
 
-    static double hitungDiskon(double total) {
-        if (total >= 300000) {
-            return total * 0.10;
-        }
-        return 0;
-    }
-
     static void tampilkanMotor() {
         System.out.println("\n===== DAFTAR MOTOR =====");
 
         for (int i = 0; i < motorList.length; i++) {
-            System.out.println((i + 1) + ". " + motorList[i]
-                + " - Rp" + hargaList[i]
-                + "/hari | Stok: " + stok[i]);
+            System.out.printf("%d. %s - Rp%.0f/hari | Stok: %d%n",
+                i + 1, motorList[i], hargaList[i], stok[i]);
         }
     }
 
@@ -70,8 +62,24 @@ public class Main {
         System.out.print("Nomor HP: ");
         String hp = input.nextLine();
 
-        // Menggunakan child class dari RentalMotor
-        MotorSewa r = new MotorSewa(nama, ktp, hp);
+        System.out.println("\n===== JENIS SEWA =====");
+        System.out.println("1. Sewa Reguler");
+        System.out.println("2. Sewa Diskon");
+        System.out.print("Pilih jenis sewa: ");
+
+        int pilihanSewa = input.nextInt();
+        input.nextLine();
+
+        RentalMotor r;
+
+        if (pilihanSewa == 1) {
+            r = new SewaReguler(nama, ktp, hp);
+        } else if (pilihanSewa == 2) {
+            r = new SewaDiskon(nama, ktp, hp);
+        } else {
+            System.out.println("Pilihan jenis sewa tidak valid!");
+            return;
+        }
 
         tampilkanMotor();
 
@@ -110,13 +118,14 @@ public class Main {
         }
 
         double total = hitungTotal(r.getLama(), r.getHarga());
-        double diskon = hitungDiskon(total);
+        double diskon = r.hitungDiskon(total);
         double bayar = total - diskon;
 
         System.out.println("\n===== PEMBAYARAN =====");
-        System.out.println("Total awal : Rp" + total);
-        System.out.println("Diskon     : Rp" + diskon);
-        System.out.println("Total bayar: Rp" + bayar);
+        System.out.printf("Total awal : Rp%.0f%n", total);
+        System.out.printf("Diskon     : Rp%.0f%n", diskon);
+        System.out.printf("Total bayar: Rp%.0f%n", bayar);
+
         System.out.println("1. Tunai");
         System.out.println("2. Transfer");
         System.out.println("3. QRIS");
@@ -140,21 +149,24 @@ public class Main {
             pembayaran = "QRIS";
         }
 
+        String jenisSewa = pilihanSewa == 1
+            ? "Reguler" : "Diskon";
+
         String data = "ID: " + nomorID
             + " | Nama: " + r.getNama()
             + " | KTP: " + r.getKTP()
             + " | HP: " + r.getHP()
             + " | Motor: " + r.getMotor()
-            + " | Jenis: " + r.getJenisMotor()
+            + " | Jenis Motor: " + r.getJenisMotor()
+            + " | Jenis Sewa: " + jenisSewa
             + " | Lama: " + r.getLama() + " hari"
-            + " | Bayar: Rp" + bayar
+            + " | Bayar: Rp" + String.format("%.0f", bayar)
             + " | Metode: " + pembayaran
             + " | Waktu: " + waktuSekarang();
 
         riwayat[jumlahRiwayat] = data;
         jumlahRiwayat++;
 
-        // Format ini dipakai saat pengembalian motor
         rentalAktif[jumlahAktif] = nomorID + " | "
             + r.getNama() + " | " + r.getKTP()
             + " | " + r.getMotor();
@@ -241,7 +253,6 @@ public class Main {
             System.out.println("3. Riwayat Pembayaran");
             System.out.println("4. Pengembalian Motor");
             System.out.println("5. Lihat Stok");
-            System.out.println("6. Memory Management");
             System.out.println("0. Keluar");
             System.out.print("Pilih menu: ");
 
@@ -263,9 +274,6 @@ public class Main {
                     break;
                 case 5:
                     tampilkanMotor();
-                    break;
-                case 6:
-                    MemoryManagement.simulasiMemoryManagement();
                     break;
                 case 0:
                     System.out.println("Terima kasih!");

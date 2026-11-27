@@ -1,12 +1,18 @@
 
 public class MemoryManagement {
 
+    public static void main(String[] args) {
+        simulasiMemoryManagement();
+    }
+
     public static void simulasiMemoryManagement() {
         System.out.println("\n===== MEMORY MANAGEMENT =====");
 
         // A. Typical Calling Sequence
         System.out.println("\nA. Typical Calling Sequence");
-        System.out.println("main() memanggil simulasiMemoryManagement()");
+        System.out.println(
+            "main() memanggil simulasiMemoryManagement()"
+        );
         tampilkanSimpleVariables(3, 80000);
 
         // B. Call Frames - Simple Variables
@@ -15,9 +21,11 @@ public class MemoryManagement {
 
         // C. Call Frames - Reference Variables
         System.out.println("\nC. Call Frames - Reference Variables");
+
         RentalMotor penyewa = new RentalMotor(
             "Adli", "12345", "08123456789"
         );
+
         tampilkanReferenceVariables(penyewa);
     }
 
