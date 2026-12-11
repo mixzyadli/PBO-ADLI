@@ -58,7 +58,12 @@ public class RentalMotor {
         this.harga = harga;
     }
 
-    public double hitungDiskon(double total) {
-        return 0;
+    public double hitungTotal() {
+        return lama * harga;
     }
+
+    public void tampilkanInfoMotor() {
+        System.out.println("Informasi motor rental");
+    }
+
 }
